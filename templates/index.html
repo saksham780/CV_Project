@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Image Forgery Detection</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><header><h1>Digital Image Forgery Detection</h1></header><main>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="flash error">{{ message }}</div>{% endfor %}{% endwith %}
+<div class="card"><h2>Upload an image</h2><form method="post" enctype="multipart/form-data"><label>Select image (JPG, PNG, BMP or TIFF; maximum 8 MB)</label><input type="file" name="image" accept=".jpg,.jpeg,.png,.bmp,.tif,.tiff" required><p><button type="submit">Detect possible copy-move regions</button></p></form></div>
+{% if result %}<div class="card"><h2>Analysis summary</h2><p>Detected keypoints: <strong>{{ result.keypoints }}</strong></p><p>Potential feature matches: <strong>{{ result.match_count }}</strong></p>
+<h3>Original image</h3><img class="result" src="{{ url_for('static', filename=original_url) }}" alt="Uploaded original image">
+<h3>Highlighted matched feature points</h3><img class="result" src="{{ url_for('static', filename=result.highlighted) }}" alt="Highlighted possible matching points">
+<p><a class="btn" href="{{ url_for('static', filename=result.highlighted) }}" download>Download highlighted image</a></p>
+<h3>Feature matches between image regions</h3><img class="result" src="{{ url_for('static', filename=result.matches) }}" alt="Feature matching visualization">
+<p><a class="btn" href="{{ url_for('static', filename=result.matches) }}" download>Download feature-match image</a></p></div>{% endif %}
+</main></body></html>
