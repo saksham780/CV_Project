@@ -1,0 +1,5 @@
+Flask>=3.0,<4.0
+gunicorn>=21.2
+opencv-python-headless
+numpy
+matplotlib

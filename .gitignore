@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+instance/
+.DS_Store
+static/generated/*
+!static/generated/.gitkeep
